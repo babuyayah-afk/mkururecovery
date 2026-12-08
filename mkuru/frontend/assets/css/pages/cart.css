@@ -1,0 +1,167 @@
+/* =============================================================
+   CART PAGE STYLES (cart.html)
+   Loaded after base.css + components.css.
+   ============================================================= */
+
+.cart-main { padding: calc(80px + 3rem) 0 5rem; }
+
+.page-title-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 0.5rem; }
+.page-title { font-size: 2.5rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 1rem; }
+.page-title i { color: var(--primary); font-size: 2rem; }
+
+.clear-cart-btn {
+    display: flex; align-items: center; gap: 0.5rem;
+    background: transparent;
+    border: 1px solid var(--gray);
+    color: var(--text-muted);
+    padding: 0.6rem 1.1rem;
+    border-radius: 40px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+.clear-cart-btn:hover { border-color: var(--error); color: var(--error); }
+
+.back-link { color: var(--primary); text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 500; transition: 0.3s; margin-bottom: 2rem; }
+.back-link:hover { transform: translateX(-5px); color: var(--text-white); }
+
+.cart-grid { display: grid; grid-template-columns: 1fr 380px; gap: 2rem; align-items: start; }
+
+/* ---------- Sticky sidebar --------------------------------------
+   Order summary + calculator stay put while the cart items list
+   (which can grow long) scrolls past underneath them. */
+.cart-sidebar {
+    position: sticky;
+    top: 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    align-self: start;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    padding-right: 2px;
+}
+
+/* ---------- Cart items table ---------- */
+.cart-items-section { background: var(--dark-card); border-radius: 24px; padding: 1.5rem; border: 1px solid var(--gray); }
+.cart-table { width: 100%; border-collapse: collapse; }
+.cart-table th { text-align: left; padding: 1rem 0.5rem; color: var(--text-muted); font-weight: 500; border-bottom: 1px solid var(--gray); }
+.cart-table td { padding: 1.2rem 0.5rem; border-bottom: 1px solid var(--gray); vertical-align: middle; }
+.product-cell { display: flex; align-items: center; gap: 1rem; }
+.product-img { width: 70px; height: 70px; object-fit: cover; border-radius: 12px; background: var(--dark-elevated); }
+.product-name { font-weight: 600; }
+.product-size { font-size: 0.8rem; color: var(--primary); }
+
+.quantity-control { display: flex; align-items: center; gap: 0.5rem; }
+.qty-btn { background: var(--gray); border: none; color: var(--text-white); width: 30px; height: 30px; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.2s; }
+.qty-btn:hover { background: var(--primary); color: var(--dark); }
+.qty-input { width: 50px; text-align: center; background: transparent; border: 1px solid var(--gray); color: var(--text-white); padding: 0.3rem; border-radius: 8px; }
+.remove-item { background: none; border: none; color: var(--error); cursor: pointer; font-size: 1.2rem; transition: 0.2s; }
+.remove-item:hover { transform: scale(1.1); color: #ff6b6b; }
+
+/* ---------- Order summary ---------- */
+.order-summary { background: var(--dark-elevated); border-radius: 24px; padding: 1.8rem; border: 1px solid var(--gray); margin-bottom: 2rem; flex-shrink: 0; }
+.summary-title { font-size: 1.5rem; margin-bottom: 1.5rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--primary); display: inline-block; }
+.summary-row { display: flex; justify-content: space-between; margin-bottom: 1rem; color: var(--text-muted); }
+.summary-total { font-size: 1.4rem; font-weight: 800; color: var(--primary); border-top: 1px solid var(--gray); padding-top: 1rem; margin-top: 0.5rem; }
+
+.order-notes-group { margin: 1.25rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.order-notes-group label { font-size: 0.85rem; color: var(--text-muted); display: flex; align-items: center; gap: 0.4rem; }
+.order-notes-group textarea {
+    background: var(--dark-card);
+    border: 1px solid var(--gray);
+    color: var(--text-white);
+    border-radius: 12px;
+    padding: 0.7rem;
+    font-size: 0.85rem;
+    font-family: inherit;
+    resize: vertical;
+    min-height: 60px;
+}
+.order-notes-group textarea:focus { outline: none; border-color: var(--primary); }
+
+.trust-badges { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--gray); }
+.trust-badge { display: flex; align-items: center; gap: 0.6rem; font-size: 0.8rem; color: var(--text-muted); }
+.trust-badge i { color: var(--success); }
+
+/* ---------- Discount / shipping calculator ---------- */
+.calculator-grid-section { background: var(--dark-card); border-radius: 24px; padding: 1.5rem; border: 1px solid var(--gray); flex-shrink: 0; }
+.calc-header { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.5rem; }
+.calc-header i { font-size: 1.8rem; color: var(--primary); }
+.calc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.calc-input-group { display: flex; flex-direction: column; gap: 0.5rem; }
+.calc-input-group label { font-size: 0.85rem; color: var(--text-muted); font-weight: 500; }
+.calc-input-group input, .calc-input-group select { background: var(--dark-elevated); border: 1px solid var(--gray); padding: 0.8rem; border-radius: 12px; color: var(--text-white); font-size: 1rem; }
+.calc-input-group input:focus { outline: none; border-color: var(--primary); }
+.calc-result { grid-column: span 2; background: var(--dark-elevated); border-radius: 16px; padding: 1rem; margin-top: 0.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+.calc-result span:first-child { font-weight: 600; }
+.calc-result span:last-child { font-size: 1.6rem; font-weight: 800; color: var(--primary); }
+.apply-coupon { background: var(--gradient-gold); border: none; padding: 0.8rem; border-radius: 40px; font-weight: bold; color: var(--dark); cursor: pointer; transition: 0.2s; grid-column: span 2; }
+.apply-coupon:hover { transform: translateY(-2px); box-shadow: var(--shadow-gold); }
+.coupon-hint { font-size: 0.75rem; color: var(--text-muted); margin-top: 1rem; text-align: center; }
+
+.checkout-btn { width: 100%; background: var(--gradient-gold); border: none; padding: 1rem; border-radius: 40px; font-weight: 800; font-size: 1.1rem; margin-top: 1.5rem; cursor: pointer; transition: 0.2s; color: var(--dark); }
+.checkout-btn:hover { transform: translateY(-3px); box-shadow: var(--shadow-gold); }
+.checkout-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* ---------- Empty state ---------- */
+.empty-cart { text-align: center; padding: 4rem 2rem; }
+.empty-cart i { font-size: 5rem; color: var(--gray); margin-bottom: 1rem; }
+.btn-shop { display: inline-block; background: var(--primary); color: var(--dark); padding: 0.8rem 2rem; border-radius: 40px; text-decoration: none; font-weight: 600; margin-top: 1rem; }
+
+/* ---------- Upsell: "You Might Also Like" ---------- */
+.upsell-section { margin-top: 3rem; }
+.upsell-title { display: flex; align-items: center; gap: 0.6rem; font-size: 1.3rem; margin-bottom: 1.25rem; }
+.upsell-title i { color: var(--primary); }
+.upsell-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.25rem; }
+.upsell-card { background: var(--dark-card); border: 1px solid var(--gray); border-radius: 18px; overflow: hidden; transition: 0.25s ease; }
+.upsell-card:hover { transform: translateY(-4px); border-color: var(--primary); }
+.upsell-card img { width: 100%; height: 140px; object-fit: cover; display: block; }
+.upsell-card-body { padding: 0.9rem; }
+.upsell-card-body h4 { font-size: 0.9rem; margin-bottom: 0.3rem; }
+.upsell-card-body .upsell-price { color: var(--primary); font-weight: 700; margin-bottom: 0.6rem; display: block; }
+.upsell-add-btn { width: 100%; background: var(--gray); border: none; color: var(--text-white); padding: 0.5rem; border-radius: 10px; font-size: 0.8rem; cursor: pointer; transition: 0.2s; }
+.upsell-add-btn:hover { background: var(--primary); color: var(--dark); }
+
+/* ---------- Modal base (checkout confirmation) ---------- */
+.modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 3000; align-items: center; justify-content: center; padding: 1.5rem; }
+.modal.active { display: flex; }
+.modal-content { background: var(--dark-card); border-radius: 24px; border: 1px solid var(--gray); box-shadow: var(--shadow-lg); }
+
+/* ---------- Checkout confirmation modal ---------- */
+.checkout-modal-content {
+    max-width: 420px;
+    text-align: center;
+    position: relative;
+    padding: 2.5rem 2rem;
+}
+.close-modal { position: absolute; top: 1rem; right: 1rem; background: none; border: none; color: var(--text-muted); font-size: 1.2rem; cursor: pointer; }
+.close-modal:hover { color: var(--text-white); }
+.checkout-modal-icon {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: rgba(34, 197, 94, 0.15);
+    color: var(--success);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem;
+    margin: 0 auto 1.25rem;
+}
+.checkout-order-number { color: var(--primary); font-weight: 700; margin-bottom: 0.75rem; }
+.checkout-modal-text { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem; }
+.checkout-modal-total { font-size: 1.3rem; font-weight: 800; margin-bottom: 1.5rem; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+    .cart-grid { grid-template-columns: 1fr; }
+    .cart-sidebar { position: static; max-height: none; overflow: visible; }
+    .cart-table th, .cart-table td { padding: 0.8rem 0.3rem; }
+    .product-cell { flex-direction: column; align-items: flex-start; }
+    .calc-grid { grid-template-columns: 1fr; }
+    .calc-result, .apply-coupon { grid-column: span 1; }
+}
+@media (max-width: 600px) {
+    .cart-table th:nth-child(3), .cart-table td:nth-child(3) { display: none; }
+    .page-title { font-size: 1.8rem; }
+    .page-title-row { flex-direction: column; align-items: flex-start; }
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | Mkurugenzi</title>
+    <script>
+        (function () {
+            var t = localStorage.getItem('mkurugenzi_theme');
+            document.documentElement.setAttribute('data-theme', t || 'dark');
+        })();
+    </script>
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+    <link rel="stylesheet" href="../assets/css/pages/admin.css">
+</head>
+<body class="login-page-body">
+    <div class="login-card">
+        <h1>Mkurugenzi <span>Admin</span></h1>
+        <p>Sign in to manage episodes, products, and site settings.</p>
+        <form id="login-form">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" autocomplete="username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" autocomplete="current-password" required>
+            </div>
+            <button type="submit" class="login-btn">Sign In</button>
+            <p class="login-error" id="login-error">Incorrect username or password.</p>
+        </form>
+        <div class="login-note">
+            <i class="fi fi-rr-info"></i> Phase 1 placeholder login (default: <strong>admin</strong> / <strong>mkurugenzi2026</strong>). This is not secure — it exists only to wire up the admin route until real backend authentication (see /docs/BACKEND_INTEGRATION.md) replaces it.
+        </div>
+    </div>
+
+    <script src="../assets/js/admin-auth.js"></script>
+    <script>
+        document.getElementById('login-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const ok = AdminAuth.login(document.getElementById('username').value.trim(), document.getElementById('password').value);
+            if (ok) {
+                window.location.href = 'index.html';
+            } else {
+                document.getElementById('login-error').style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

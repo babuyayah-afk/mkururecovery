@@ -1,0 +1,52 @@
+/* =============================================================
+   MKURUGENZI -- THEME VARIANTS
+   Only two themes: Dark (default) and Light. Each theme redefines
+   every token components reference -- including surface tones for
+   the header/footer and the dark-to-light gradient -- so switching
+   themes recolors the ENTIRE site consistently. Nothing in the
+   codebase should ever reference a raw color; only these tokens.
+   Applied by assets/js/theme.js via
+   document.documentElement.setAttribute('data-theme', name).
+   ============================================================= */
+
+[data-theme="dark"] {
+    --primary: #f5b042;
+    --primary-dark: #e09d2e;
+    --primary-light: #ffcd7e;
+    --dark: #0a0a0a;
+    --dark-card: #121212;
+    --dark-elevated: #1a1a1a;
+    --gray: #2a2a2a;
+    --gray-light: #3a3a3a;
+    --text-muted: #888888;
+    --text-white: #ffffff;
+
+    --gradient-dark: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+    --header-bg: rgba(10, 10, 10, 0.95);
+    --header-bg-scrolled: rgba(10, 10, 10, 0.98);
+    --footer-bg: #050505;
+    --border-soft: rgba(255, 255, 255, 0.12);
+    --overlay-soft: rgba(0, 0, 0, 0.5);
+    --overlay-strong: rgba(0, 0, 0, 0.75);
+}
+
+[data-theme="light"] {
+    --primary: #c4791a;
+    --primary-dark: #a8650f;
+    --primary-light: #e09d2e;
+    --dark: #f4f2ee;
+    --dark-card: #ffffff;
+    --dark-elevated: #ffffff;
+    --gray: #dcd7cf;
+    --gray-light: #c9c3b8;
+    --text-muted: #5b5347;
+    --text-white: #201b12;
+
+    --gradient-dark: linear-gradient(135deg, #f4f2ee 0%, #ece7de 100%);
+    --header-bg: rgba(255, 252, 247, 0.92);
+    --header-bg-scrolled: rgba(255, 252, 247, 0.98);
+    --footer-bg: #ece6da;
+    --border-soft: rgba(32, 27, 18, 0.1);
+    --overlay-soft: rgba(20, 14, 4, 0.35);
+    --overlay-strong: rgba(20, 14, 4, 0.6);
+}

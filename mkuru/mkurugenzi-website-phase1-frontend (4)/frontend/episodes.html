@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Watch all Mkurugenzi episodes — Mkurugenzi Diastories, Young & Stupid, Headline Hitters. Full episode archive with seasons and filters.">
+    <meta name="keywords" content="Mkurugenzi episodes, Mkurugenzi Diastories, Young and Stupid, Kenyan YouTube series">
+    <title>Episodes | Mkurugenzi Full Archive</title>
+
+    <script>
+        (function () {
+            var t = localStorage.getItem('mkurugenzi_theme');
+            document.documentElement.setAttribute('data-theme', t || 'dark');
+        })();
+    </script>
+
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-bold-rounded/css/uicons-bold-rounded.css">
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-solid-rounded/css/uicons-solid-rounded.css">
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-brands/css/uicons-brands.css">
+
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/theme.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/pages/episodes.css">
+</head>
+<body data-data-prefix="data/">
+
+<header class="header" id="header">
+    <div class="container">
+        <div class="navbar">
+            <div class="logo"><a href="index.html">MKURUGENZI</a></div>
+            <div class="menu-toggle" id="mobile-menu"><i class="fi fi-rr-menu-burger"></i></div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="episodes.html" class="active">Episodes</a></li>
+                <li><a href="merch.html">Merch</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="header-actions">
+                <a href="cart.html" class="cart-icon-link" aria-label="View cart">
+                    <i class="fi fi-rr-shopping-cart"></i>
+                    <span class="cart-badge" data-cart-count>0</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="page-header">
+    <div class="container">
+        <h1>Episode <span>Archive</span></h1>
+        <p>All episodes of Mkurugenzi Diastories, Young & Stupid, and Headline Hitters in one place</p>
+    </div>
+</div>
+
+<div class="series-tabs">
+    <div class="container">
+        <div class="tabs-container">
+            <button class="tab-btn active" data-series="all">All Series</button>
+            <button class="tab-btn" data-series="diastories">Mkurugenzi Diastories</button>
+            <button class="tab-btn" data-series="young-stupid">Young & Stupid</button>
+            <button class="tab-btn" data-series="headline">Headline Hitters</button>
+        </div>
+    </div>
+</div>
+
+<div class="search-bar">
+    <div class="container">
+        <div class="search-container">
+            <div class="search-box">
+                <i class="fi fi-rr-search"></i>
+                <input type="text" id="search-input" placeholder="Search episodes...">
+            </div>
+            <div class="season-filter" id="season-filter">
+                <button class="season-btn active" data-season="all">All Seasons</button>
+            </div>
+            <div class="view-toggle">
+                <button class="view-btn active" data-view="grid"><i class="fi fi-rr-grid"></i></button>
+                <button class="view-btn" data-view="list"><i class="fi fi-rr-list"></i></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Highlights carousel -->
+<section class="cascade-carousel-section">
+    <div class="carousel-wrapper">
+        <div class="carousel-track first-row">
+            <div class="episode-grid-card" onclick="scrollToEpisode()"><img src="https://placehold.co/600x400/1a1a1a/f5b042?text=The+Betrayal" alt="The Betrayal" class="episode-grid-image"><div class="episode-grid-info"><h3>S4 E12: The Betrayal</h3><p>Mkurugenzi Diastories</p><span class="episode-grid-badge">⭐ Most Viewed</span></div></div>
+            <div class="episode-grid-card" onclick="scrollToEpisode()"><img src="https://placehold.co/600x400/1a1a1a/f5b042?text=Growing+Pains" alt="Growing Pains" class="episode-grid-image"><div class="episode-grid-info"><h3>S8 E1: Growing Pains</h3><p>Young & Stupid</p><span class="episode-grid-badge">🔥 New Season</span></div></div>
+            <div class="episode-grid-card" onclick="scrollToEpisode()"><img src="https://placehold.co/600x400/1a1a1a/f5b042?text=Tech+Takeover" alt="Tech Takeover" class="episode-grid-image"><div class="episode-grid-info"><h3>S2 E5: Tech Takeover</h3><p>Headline Hitters</p><span class="episode-grid-badge">📰 Trending</span></div></div>
+            <div class="episode-grid-card" onclick="scrollToEpisode()"><img src="https://placehold.co/600x400/1a1a1a/f5b042?text=The+Reckoning" alt="The Reckoning" class="episode-grid-image"><div class="episode-grid-info"><h3>S3 E8: The Reckoning</h3><p>Mkurugenzi Diastories</p><span class="episode-grid-badge">💔 Emotional</span></div></div>
+            <div class="episode-grid-card" onclick="scrollToEpisode()"><img src="https://placehold.co/600x400/1a1a1a/f5b042?text=Finale" alt="Finale" class="episode-grid-image"><div class="episode-grid-info"><h3>S7 E12: Season Finale</h3><p>Young & Stupid</p><span class="episode-grid-badge">🏆 Award Winning</span></div></div>
+            <div class="episode-grid-card" onclick="scrollToEpisode()"><img src="https://placehold.co/600x400/1a1a1a/f5b042?text=Breaking+News" alt="Breaking News" class="episode-grid-image"><div class="episode-grid-info"><h3>S1 E3: Breaking News</h3><p>Headline Hitters</p><span class="episode-grid-badge">📺 Live</span></div></div>
+            <div class="episode-grid-card" onclick="scrollToEpisode()"><img src="https://placehold.co/600x400/1a1a1a/f5b042?text=The+Betrayal" alt="The Betrayal" class="episode-grid-image"><div class="episode-grid-info"><h3>S4 E12: The Betrayal</h3><p>Mkurugenzi Diastories</p><span class="episode-grid-badge">⭐ Most Viewed</span></div></div>
+            <div class="episode-grid-card" onclick="scrollToEpisode()"><img src="https://placehold.co/600x400/1a1a1a/f5b042?text=Growing+Pains" alt="Growing Pains" class="episode-grid-image"><div class="episode-grid-info"><h3>S8 E1: Growing Pains</h3><p>Young & Stupid</p><span class="episode-grid-badge">🔥 New Season</span></div></div>
+        </div>
+    </div>
+
+    <div class="carousel-wrapper">
+        <div class="carousel-track second-row">
+            <div class="episode-grid-card" onclick="scrollToEpisode()"><img src="https://placehold.co/600x400/1a1a1a/f5b042?text=Family+Matters" alt="Family Matters" class="episode-grid-image"><div class="episode-grid-info"><h3>S2 E5: Family Matters</h3><p>Mkurugenzi Diastories</p><span class="episode-grid-badge">👨‍👩‍👧‍👦 Family</span></div></div>
+            <div class="episode-grid-card" onclick="scrollToEpisode()"><img src="https://placehold.co/600x400/1a1a1a/f5b042?text=The+Decision" alt="The Decision" class="episode-grid-image"><div class="episode-grid-info"><h3>S6 E9: The Decision</h3><p>Young & Stupid</p><span class="episode-grid-badge">🤔 Thought-Provoking</span></div></div>
+            <div class="episode-grid-card" onclick="scrollToEpisode()"><img src="https://placehold.co/600x400/1a1a1a/f5b042?text=Money+Talks" alt="Money Talks" class="episode-grid-image"><div class="episode-grid-info"><h3>S3 E2: Money Talks</h3><p>Headline Hitters</p><span class="episode-grid-badge">💰 Finance</span></div></div>
+            <div class="episode-grid-card" onclick="scrollToEpisode()"><img src="https://placehold.co/600x400/1a1a1a/f5b042?text=The+Beginning" alt="The Beginning" class="episode-grid-image"><div class="episode-grid-info"><h3>S1 E1: The Beginning</h3><p>Mkurugenzi Diastories</p><span class="episode-grid-badge">🎬 Premiere</span></div></div>
+            <div class="episode-grid-card" onclick="scrollToEpisode()"><img src="https://placehold.co/600x400/1a1a1a/f5b042?text=Lessons+Learned" alt="Lessons Learned" class="episode-grid-image"><div class="episode-grid-info"><h3>S5 E7: Lessons Learned</h3><p>Young & Stupid</p><span class="episode-grid-badge">📖 Life Lessons</span></div></div>
+            <div class="episode-grid-card" onclick="scrollToEpisode()"><img src="https://placehold.co/600x400/1a1a1a/f5b042?text=Premiere" alt="Premiere" class="episode-grid-image"><div class="episode-grid-info"><h3>S4 E1: New Era</h3><p>Headline Hitters</p><span class="episode-grid-badge">✨ Fresh</span></div></div>
+            <div class="episode-grid-card" onclick="scrollToEpisode()"><img src="https://placehold.co/600x400/1a1a1a/f5b042?text=Family+Matters" alt="Family Matters" class="episode-grid-image"><div class="episode-grid-info"><h3>S2 E5: Family Matters</h3><p>Mkurugenzi Diastories</p><span class="episode-grid-badge">👨‍👩‍👧‍👦 Family</span></div></div>
+            <div class="episode-grid-card" onclick="scrollToEpisode()"><img src="https://placehold.co/600x400/1a1a1a/f5b042?text=The+Decision" alt="The Decision" class="episode-grid-image"><div class="episode-grid-info"><h3>S6 E9: The Decision</h3><p>Young & Stupid</p><span class="episode-grid-badge">🤔 Thought-Provoking</span></div></div>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <div class="stats-banner">
+        <div class="stats-grid">
+            <div class="stat"><div class="stat-number" id="total-episodes">0</div><div class="stat-label">Total Episodes</div></div>
+            <div class="stat"><div class="stat-number" id="total-views">0</div><div class="stat-label">Total Views</div></div>
+            <div class="stat"><div class="stat-number" id="total-hours">0</div><div class="stat-label">Hours of Content</div></div>
+        </div>
+    </div>
+</div>
+
+<section class="episodes-section" id="episodes-section">
+    <div class="container">
+        <div class="episodes-grid" id="episodes-grid"></div>
+        <div class="pagination" id="pagination"></div>
+    </div>
+</section>
+
+<footer class="footer" id="contact">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col"><h4>Mkurugenzi</h4><p>Kenya's #1 digital storyteller. Creating content that resonates with millions.</p><div class="social-links"><a href="#" aria-label="YouTube"><i class="fi fi-brands-youtube"></i></a><a href="#" aria-label="Instagram"><i class="fi fi-brands-instagram"></i></a><a href="#" aria-label="TikTok"><i class="fi fi-brands-tik-tok"></i></a><a href="#" aria-label="Twitter"><i class="fi fi-brands-twitter"></i></a></div></div>
+            <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="episodes.html">Episodes</a></li><li><a href="merch.html">Merch</a></li><li><a href="index.html#about">About</a></li></ul></div>
+            <div class="footer-col"><h4>Support</h4><ul><li><a href="#">FAQs</a></li><li><a href="#">Shipping Info</a></li><li><a href="#">Returns Policy</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
+            <div class="footer-col"><h4>Contact</h4><ul><li><i class="fi fi-rr-envelope"></i> hello@mkurugenzi.com</li><li><i class="fi fi-rr-phone"></i> +254 700 000 000</li><li><i class="fi fi-rr-marker"></i> Nairobi, Kenya</li></ul></div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2026 Mkurugenzi. All rights reserved. #TeamMkurugenzi</p></div>
+    </div>
+</footer>
+
+<div class="modal" id="video-modal">
+    <div class="modal-content">
+        <button class="close-modal" id="close-modal">&times;</button>
+        <iframe id="modal-iframe" src="" frameborder="0" allowfullscreen></iframe>
+    </div>
+</div>
+
+<script src="assets/js/utils.js"></script>
+<script src="assets/js/storage.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/nav.js"></script>
+<script src="assets/js/cart.js"></script>
+<script src="assets/js/pages/episodes.js"></script>
+</body>
+</html>

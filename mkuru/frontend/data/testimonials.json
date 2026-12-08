@@ -1,0 +1,8 @@
+{
+  "_comment": "Seed / demo content. Replace with real, consented fan quotes before launch. Avatars are generated from initials client-side (see Utils.initials) rather than linking photos of real people who have not licensed their image to this site.",
+  "testimonials": [
+    { "id": 1, "name": "Njeri W.", "location": "Nairobi, Kenya", "quote": "Mkurugenzi changed how I see storytelling. The content is some of the best coming out of Kenya right now." },
+    { "id": 2, "name": "Otieno K.", "location": "Kisumu, Kenya", "quote": "Young & Stupid feels like real life. So real, so raw — genuinely great writing." },
+    { "id": 3, "name": "Wanjiku M.", "location": "Mombasa, Kenya", "quote": "Been following since the Tahidi High days. Consistently one of the best content creators in East Africa." }
+  ]
+}

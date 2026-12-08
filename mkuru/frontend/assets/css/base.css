@@ -1,0 +1,142 @@
+/* =============================================================
+   MKURUGENZI — BASE STYLES
+   Global reset, design tokens (CSS variables), typography,
+   and low-level utilities shared by every page.
+
+   Load order on every page:
+     1. base.css        (this file)
+     2. components.css   (header, footer, buttons, theme panel)
+     3. pages/<page>.css (page-specific styles)
+   ============================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    color: var(--text-white);
+    background: var(--dark);
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* -------------------------------------------------------------
+   DESIGN TOKENS
+   Default (dark) theme values live on :root. Alternate themes
+   override the same variable names via [data-theme="..."] in
+   theme.css, so every component only ever references a token
+   name and never a raw color — that's what makes theming global.
+   ------------------------------------------------------------- */
+:root {
+    --primary: #f5b042;
+    --primary-dark: #e09d2e;
+    --primary-light: #ffcd7e;
+    --dark: #0a0a0a;
+    --dark-card: #121212;
+    --dark-elevated: #1a1a1a;
+    --gray: #2a2a2a;
+    --gray-light: #3a3a3a;
+    --text-white: #ffffff;
+    --text-muted: #888888;
+    --success: #10b981;
+    --error: #ef4444;
+    --gradient-gold: linear-gradient(135deg, #f5b042 0%, #e09d2e 100%);
+    --gradient-dark: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+    --shadow-sm: 0 4px 6px rgba(0,0,0,0.3);
+    --shadow-md: 0 10px 30px rgba(0,0,0,0.4);
+    --shadow-lg: 0 20px 40px rgba(0,0,0,0.5);
+    --shadow-gold: 0 10px 30px rgba(245,176,66,0.2);
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+}
+
+h1, h2, h3, h4, .logo, .nav-links a, .btn {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    font-weight: 700;
+}
+
+i, .fas, .fab, .far, .fi {
+    font-style: normal;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 3rem;
+}
+
+@media (max-width: 768px) {
+    .container { padding: 0 1.25rem; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--dark); }
+::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+/* -------------------------------------------------------------
+   Scroll-reveal animation system (data-aos attribute)
+   ------------------------------------------------------------- */
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+[data-aos] {
+    opacity: 0;
+    transition-property: opacity, transform;
+    transition-timing-function: ease;
+    pointer-events: none;
+}
+[data-aos].aos-animate { opacity: 1; pointer-events: auto; }
+
+[data-aos="fade-up"] { transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+[data-aos="fade-up"].aos-animate { transform: translateY(0); }
+
+[data-aos="fade-left"] { transform: translateX(50px); transition: opacity 0.8s ease, transform 0.8s ease; }
+[data-aos="fade-left"].aos-animate { transform: translateX(0); }
+
+[data-aos="fade-right"] { transform: translateX(-50px); transition: opacity 0.8s ease, transform 0.8s ease; }
+[data-aos="fade-right"].aos-animate { transform: translateX(0); }
+
+[data-aos="zoom-in"] { transform: scale(0.9); transition: opacity 0.8s ease, transform 0.8s ease; }
+[data-aos="zoom-in"].aos-animate { transform: scale(1); }
+
+/* -------------------------------------------------------------
+   Shared utility classes
+   ------------------------------------------------------------- */
+.visually-hidden {
+    position: absolute;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.section-header { text-align: center; margin-bottom: 3rem; }
+.section-header h2 { font-size: clamp(2rem, 4vw, 2.75rem); margin-bottom: 0.75rem; }
+.section-header h2 span { color: var(--primary); }
+.section-header p { color: var(--text-muted); font-size: 1.05rem; }

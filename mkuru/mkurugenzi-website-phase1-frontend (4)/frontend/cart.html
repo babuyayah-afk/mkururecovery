@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Your Mkurugenzi merchandise shopping cart.">
+    <title>Your Cart | Mkurugenzi Official Store</title>
+
+    <script>
+        (function () {
+            var t = localStorage.getItem('mkurugenzi_theme');
+            document.documentElement.setAttribute('data-theme', t || 'dark');
+        })();
+    </script>
+
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-bold-rounded/css/uicons-bold-rounded.css">
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-solid-rounded/css/uicons-solid-rounded.css">
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-brands/css/uicons-brands.css">
+
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/theme.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/pages/cart.css">
+</head>
+<body data-data-prefix="data/">
+
+<header class="header" id="header">
+    <div class="container">
+        <div class="navbar">
+            <div class="logo"><a href="index.html">MKURUGENZI</a></div>
+            <div class="menu-toggle" id="mobile-menu"><i class="fi fi-rr-menu-burger"></i></div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="episodes.html">Episodes</a></li>
+                <li><a href="merch.html">Merch</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="header-actions">
+                <a href="cart.html" class="cart-icon-link" aria-label="View cart">
+                    <i class="fi fi-rr-shopping-cart"></i>
+                    <span class="cart-badge" data-cart-count>0</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="cart-main">
+    <div class="container">
+        <a href="merch.html" class="back-link"><i class="fi fi-rr-arrow-left"></i> Continue Shopping</a>
+        <div class="page-title-row">
+            <div class="page-title">
+                <i class="fi fi-rr-shopping-cart"></i>
+                <h1>Your Shopping Cart</h1>
+            </div>
+            <button class="clear-cart-btn" id="clearCartBtn" type="button"><i class="fi fi-rr-trash"></i> Clear Cart</button>
+        </div>
+
+        <div class="cart-grid">
+            <div class="cart-items-section" id="cartItemsContainer">
+                <div style="text-align: center; padding: 2rem;">Loading cart...</div>
+            </div>
+
+            <div class="cart-sidebar">
+                <div class="order-summary" id="orderSummaryPanel">
+                    <h3 class="summary-title">Order Summary</h3>
+                    <div class="summary-row"><span>Subtotal</span><span id="summarySubtotal">Kes 0</span></div>
+                    <div class="summary-row"><span>Discount (Coupon)</span><span id="summaryDiscount">- Kes 0</span></div>
+                    <div class="summary-row"><span>Shipping</span><span id="summaryShipping">Kes 0</span></div>
+                    <div class="summary-total" id="summaryTotalAmount">Total: Kes 0</div>
+
+                    <div class="order-notes-group">
+                        <label for="orderNotes"><i class="fi fi-rr-note"></i> Order Notes (optional)</label>
+                        <textarea id="orderNotes" placeholder="Delivery instructions, gift note, etc."></textarea>
+                    </div>
+
+                    <button class="checkout-btn" id="proceedCheckoutBtn"><i class="fi fi-rr-lock"></i> Proceed to Checkout</button>
+
+                    <div class="trust-badges">
+                        <div class="trust-badge"><i class="fi fi-rr-shield-check"></i> Secure Checkout</div>
+                        <div class="trust-badge"><i class="fi fi-rr-truck-side"></i> Nationwide Delivery</div>
+                        <div class="trust-badge"><i class="fi fi-rr-refresh"></i> Easy Returns</div>
+                    </div>
+                </div>
+
+                <div class="calculator-grid-section">
+                    <div class="calc-header"><i class="fi fi-rr-calculator"></i><h3>Discount &amp; Shipping Calculator</h3></div>
+                    <div class="calc-grid" id="calculatorGrid">
+                        <div class="calc-input-group">
+                            <label><i class="fi fi-rr-ticket"></i> Coupon Code</label>
+                            <input type="text" id="couponCode" placeholder="e.g., MKURUGENZI10, YOUNG20, FREESHIP">
+                        </div>
+                        <div class="calc-input-group">
+                            <label><i class="fi fi-rr-location-dot"></i> Region / Location</label>
+                            <select id="shippingRegion">
+                                <option value="0">Select Region</option>
+                                <option value="200">Nairobi (KES 200)</option>
+                                <option value="400">Other Counties (KES 400)</option>
+                                <option value="800">Remote / Rural (KES 800)</option>
+                                <option value="1500">International (KES 1500)</option>
+                            </select>
+                        </div>
+                        <button class="apply-coupon" id="applyCouponBtn"><i class="fi fi-rr-refresh"></i> Apply Coupon &amp; Update</button>
+                        <div class="calc-result" id="calcResultDisplay">
+                            <span><i class="fi fi-rr-chart-line"></i> Estimated Savings:</span>
+                            <span id="savingsAmount">Kes 0</span>
+                        </div>
+                    </div>
+                    <p class="coupon-hint">* Coupons: MKURUGENZI10 (10% off) | YOUNG20 (20% off, min Kes 2,000) | FREESHIP (free shipping)</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="upsell-section" id="upsellSection" style="display:none;">
+            <h3 class="upsell-title"><i class="fi fi-rr-sparkles"></i> You Might Also Like</h3>
+            <div class="upsell-grid" id="upsellGrid"></div>
+        </section>
+    </div>
+</main>
+
+<!-- Checkout confirmation modal -->
+<div class="modal" id="checkoutModal">
+    <div class="modal-content checkout-modal-content">
+        <button class="close-modal" id="closeCheckoutModal" aria-label="Close"><i class="fi fi-rr-cross"></i></button>
+        <div class="checkout-modal-icon"><i class="fi fi-sr-check"></i></div>
+        <h2>Order Placed!</h2>
+        <p class="checkout-order-number" id="checkoutOrderNumber">Order #MK-0000</p>
+        <p class="checkout-modal-text">Thanks for shopping the Mkurugenzi store. A confirmation would normally be emailed to you once the backend is connected.</p>
+        <div class="checkout-modal-total" id="checkoutModalTotal">Total Paid: Kes 0</div>
+        <a href="merch.html" class="btn btn-primary"><i class="fi fi-rr-tshirt"></i> Continue Shopping</a>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-bottom"><p>&copy; 2026 Mkurugenzi. Official Merch Store. #TeamMkurugenzi</p></div>
+    </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/js/utils.js"></script>
+<script src="assets/js/storage.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/nav.js"></script>
+<script src="assets/js/cart.js"></script>
+<script src="assets/js/pages/cart-page.js"></script>
+</body>
+</html>

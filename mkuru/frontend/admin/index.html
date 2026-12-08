@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mkurugenzi | Admin Dashboard</title>
+
+    <script>
+        (function () {
+            var t = localStorage.getItem('mkurugenzi_theme');
+            document.documentElement.setAttribute('data-theme', t || 'dark');
+        })();
+    </script>
+    <!-- Auth gate: redirects to login.html before anything else renders if not signed in -->
+    <script src="../assets/js/admin-auth.js"></script>
+
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-bold-rounded/css/uicons-bold-rounded.css">
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-solid-rounded/css/uicons-solid-rounded.css">
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-brands/css/uicons-brands.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <link rel="stylesheet" href="../assets/css/pages/admin.css">
+</head>
+<body data-data-prefix="../data/">
+
+<header class="admin-header">
+    <div class="container">
+        <div class="admin-header-content">
+            <div class="admin-logo">MKURUGENZI <span>ADMIN</span></div>
+            <div class="admin-header-actions">
+                <a href="../index.html" target="_blank" class="btn-outline"><i class="fi fi-sr-house-user"></i> Home</a>
+                <a href="../episodes.html" target="_blank" class="btn-outline"><i class="fi fi-brands-youtube"></i> Episodes</a>
+                <a href="../merch.html" target="_blank" class="btn-outline"><i class="fi fi-rr-shopping-bag"></i> Store</a>
+                <button class="btn-outline" id="admin-logout-btn"><i class="fi fi-rr-sign-out-alt"></i> Log Out</button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    <div class="dashboard-layout">
+        <div class="analytics-sidebar">
+            <div class="analytics-header"><i class="fi fi-rr-chart-line"></i> Analytics Dashboard</div>
+
+            <div class="analytics-section">
+                <div class="analytics-section-title"><i class="fi fi-rr-film"></i> Episode Analytics</div>
+                <div class="analytics-option"><span class="option-label">Total Episodes</span><span class="option-value" id="analytics-total-episodes">0</span></div>
+                <div class="analytics-option"><span class="option-label">Total Views (All Time)</span><span class="option-value" id="analytics-total-views">0</span></div>
+                <div class="analytics-option"><span class="option-label">Average Views per Episode</span><span class="option-value" id="analytics-avg-views">0</span></div>
+                <div class="analytics-option"><span class="option-label">🏆 Top Episode</span><span class="option-value" id="analytics-top-episode">-</span></div>
+            </div>
+
+            <div class="analytics-section">
+                <div class="analytics-section-title"><i class="fi fi-rr-chart-pie"></i> Series Performance</div>
+                <div class="analytics-option"><span class="option-label">Mkurugenzi Diastories</span><span class="option-value" id="analytics-diastories-views">0</span></div>
+                <div class="analytics-option"><span class="option-label">Young & Stupid</span><span class="option-value" id="analytics-young-views">0</span></div>
+                <div class="analytics-option"><span class="option-label">Headline Hitters</span><span class="option-value" id="analytics-headline-views">0</span></div>
+            </div>
+
+            <div class="analytics-section">
+                <div class="analytics-section-title"><i class="fi fi-rr-shopping-bag"></i> Merchandise Analytics</div>
+                <div class="analytics-option"><span class="option-label">Total Products</span><span class="option-value" id="analytics-total-products">0</span></div>
+                <div class="analytics-option"><span class="option-label">Total Inventory Value</span><span class="option-value" id="analytics-inventory-value">Kes 0</span></div>
+                <div class="analytics-option"><span class="option-label">🏆 Top Product</span><span class="option-value" id="analytics-top-product">-</span></div>
+                <div class="analytics-option"><span class="option-label">⚠️ Low Stock Items</span><span class="option-value" id="analytics-low-stock">0</span></div>
+            </div>
+
+            <div class="analytics-section">
+                <div class="analytics-section-title"><i class="fi fi-rr-star"></i> Engagement Metrics</div>
+                <div class="analytics-option"><span class="option-label">Avg Product Rating</span><span class="option-value" id="analytics-avg-rating">0</span></div>
+                <div class="analytics-option"><span class="option-label">Total Reviews</span><span class="option-value" id="analytics-total-reviews">0</span></div>
+            </div>
+
+            <div class="analytics-section">
+                <div class="analytics-section-title"><i class="fi fi-rr-calendar"></i> Content Metrics</div>
+                <div class="analytics-option"><span class="option-label">Total Seasons (All Series)</span><span class="option-value" id="analytics-total-seasons">0</span></div>
+                <div class="analytics-option"><span class="option-label">Total Content Hours</span><span class="option-value" id="analytics-content-hours">0</span></div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="nav-tabs">
+                <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
+                <button class="tab-btn" data-tab="episodes"><i class="fi fi-brands-youtube"></i> Episodes</button>
+                <button class="tab-btn" data-tab="products"><i class="fi fi-rr-shopping-bag"></i> Products</button>
+                <button class="tab-btn" data-tab="media"><i class="fi fi-rr-picture"></i> Media Library</button>
+                <button class="tab-btn" data-tab="theme"><i class="fi fi-rr-palette"></i> Theme</button>
+                <button class="tab-btn" data-tab="settings">⚙️ Settings</button>
+            </div>
+
+            <!-- DASHBOARD -->
+            <div id="dashboard-tab" class="tab-content active">
+                <div class="stats-grid">
+                    <div class="stat-card"><h3>Total Episodes</h3><div class="stat-number" id="dash-episodes">0</div></div>
+                    <div class="stat-card"><h3>Total Products</h3><div class="stat-number" id="dash-products">0</div></div>
+                    <div class="stat-card"><h3>Total Views</h3><div class="stat-number" id="dash-views">0</div></div>
+                    <div class="stat-card"><h3>Inventory Value</h3><div class="stat-number" id="dash-value">Kes 0</div></div>
+                </div>
+                <div class="chart-container"><div class="chart-title"><i class="fi fi-rr-chart-line"></i> Views by Series</div><canvas id="seriesViewsChart"></canvas></div>
+                <div class="chart-container"><div class="chart-title"><i class="fi fi-rr-chart-bar"></i> Top 5 Episodes by Views</div><canvas id="topEpisodesChart"></canvas></div>
+                <div class="top-performers"><div class="chart-title"><i class="fi fi-rr-crown"></i> Top Performing Episodes</div><div id="top-episodes-list"></div></div>
+                <div class="form-section">
+                    <h2 class="section-title">Quick Actions</h2>
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <button class="btn btn-primary" onclick="document.querySelector('[data-tab=episodes]').click();"><i class="fi fi-rr-plus"></i> Add New Episode</button>
+                        <button class="btn btn-primary" onclick="document.querySelector('[data-tab=products]').click();"><i class="fi fi-rr-plus"></i> Add New Product</button>
+                        <button class="btn btn-outline" onclick="exportAllData()"><i class="fi fi-rr-download"></i> Export Data</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EPISODES -->
+            <div id="episodes-tab" class="tab-content">
+                <div class="form-section">
+                    <h2 class="section-title"><i class="fi fi-rr-plus"></i> Add / Edit Episode</h2>
+                    <form id="episode-form">
+                        <div class="form-grid">
+                            <div class="form-group"><label>Video ID (YouTube)</label><input type="text" id="ep-video-id" required placeholder="e.g., abc123XYZ"></div>
+                            <div class="form-group"><label>Title</label><input type="text" id="ep-title" required placeholder="Episode title"></div>
+                            <div class="form-group"><label>Description</label><textarea id="ep-description" rows="3"></textarea></div>
+                            <div class="form-group"><label>Series</label><select id="ep-series"><option value="diastories">Mkurugenzi Diastories</option><option value="young-stupid">Young & Stupid</option><option value="headline">Headline Hitters</option></select></div>
+                            <div class="form-group"><label>Season</label><input type="number" id="ep-season" value="1"></div>
+                            <div class="form-group"><label>Episode Number</label><input type="number" id="ep-num" value="1"></div>
+                            <div class="form-group"><label>Duration (MM:SS)</label><input type="text" id="ep-duration" placeholder="32:15"></div>
+                            <div class="form-group"><label>Views</label><input type="number" id="ep-views" value="0"></div>
+                            <div class="form-group"><label>Published Date</label><input type="date" id="ep-date"></div>
+                        </div>
+                        <div style="margin-top: 1.5rem;"><button type="submit" class="btn btn-primary">Add Episode</button></div>
+                    </form>
+                </div>
+                <div class="table-section">
+                    <h2 class="section-title">All Episodes</h2>
+                    <div class="search-box"><input type="text" id="search-episodes" placeholder="Search episodes..."></div>
+                    <div class="table-wrapper"><table id="episodes-table"><thead><tr><th>Thumb</th><th>Title</th><th>Series</th><th>S/E</th><th>Views</th><th>Actions</th></tr></thead><tbody id="episodes-tbody"></tbody></table></div>
+                </div>
+            </div>
+
+            <!-- PRODUCTS -->
+            <div id="products-tab" class="tab-content">
+                <div class="form-section">
+                    <h2 class="section-title"><i class="fi fi-rr-plus"></i> Add / Edit Product</h2>
+                    <form id="product-form">
+                        <div class="form-grid">
+                            <div class="form-group"><label>Product Name</label><input type="text" id="prod-name" required></div>
+                            <div class="form-group"><label>Price (Kes)</label><input type="number" id="prod-price" required></div>
+                            <div class="form-group"><label>Category</label><select id="prod-category"><option value="apparel">Apparel</option><option value="accessories">Accessories</option><option value="limited">Limited Edition</option></select></div>
+                            <div class="form-group"><label>Image URL</label><input type="text" id="prod-image" placeholder="https://... (see Media Library tab)"></div>
+                            <div class="form-group"><label>Description</label><textarea id="prod-description" rows="3"></textarea></div>
+                            <div class="form-group"><label>Rating (1-5)</label><input type="number" id="prod-rating" step="0.1" min="1" max="5" value="4.5"></div>
+                            <div class="form-group"><label>Reviews</label><input type="number" id="prod-reviews" value="0"></div>
+                            <div class="form-group"><label>Sizes</label><div class="size-group"><label class="size-checkbox"><input type="checkbox" value="S"> S</label><label class="size-checkbox"><input type="checkbox" value="M"> M</label><label class="size-checkbox"><input type="checkbox" value="L"> L</label><label class="size-checkbox"><input type="checkbox" value="XL"> XL</label></div></div>
+                            <div class="form-group"><label>Stock Status</label><select id="prod-stock"><option value="true">In Stock</option><option value="false">Out of Stock</option></select></div>
+                            <div class="form-group"><label>Featured?</label><select id="prod-featured"><option value="true">Yes</option><option value="false">No</option></select></div>
+                        </div>
+                        <div style="margin-top: 1.5rem;"><button type="submit" class="btn btn-primary">Add Product</button></div>
+                    </form>
+                </div>
+                <div class="table-section">
+                    <h2 class="section-title">All Products</h2>
+                    <div class="search-box"><input type="text" id="search-products" placeholder="Search products..."></div>
+                    <div class="table-wrapper"><table id="products-table"><thead><tr><th>Image</th><th>Name</th><th>Price</th><th>Category</th><th>Sizes</th><th>Stock</th><th>Actions</th></tr></thead><tbody id="products-tbody"></tbody></table></div>
+                </div>
+            </div>
+
+            <!-- MEDIA LIBRARY -->
+            <div id="media-tab" class="tab-content">
+                <div class="form-section">
+                    <h2 class="section-title"><i class="fi fi-rr-picture"></i> Media Library</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Phase 1 shows every image currently referenced by an episode or product, and lets you copy its URL. Real file uploads (drag-and-drop, resizing, CDN storage) require the backend — see the Backend Integration doc for the planned <code>/api/uploads</code> endpoint.</p>
+                    <div class="media-toolbar">
+                        <div class="media-upload-box">
+                            <i class="fi fi-rr-cloud-upload"></i>
+                            File uploads will be enabled once the backend is connected.
+                        </div>
+                    </div>
+                    <div class="form-group" style="max-width: 500px; margin-top: 1rem;">
+                        <label>Or paste an externally-hosted image URL</label>
+                        <div style="display:flex; gap:0.5rem;">
+                            <input type="text" id="add-media-url-input" placeholder="https://...">
+                            <button type="button" class="btn btn-outline" id="add-media-url-btn">Copy</button>
+                        </div>
+                    </div>
+                    <div class="media-grid" id="media-grid"></div>
+                </div>
+            </div>
+
+            <!-- THEME -->
+            <div id="theme-tab" class="tab-content">
+                <div class="form-section">
+                    <h2 class="section-title"><i class="fi fi-rr-palette"></i> Global Site Theme</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 1rem;">Sets the default theme new visitors see. Anyone can still switch themes for themselves using the theme button in the corner of every page — this only changes the starting point.</p>
+                    <div id="theme-swatch-row" class="theme-swatch-row"></div>
+                </div>
+            </div>
+
+            <!-- SETTINGS -->
+            <div id="settings-tab" class="tab-content">
+                <div class="form-section">
+                    <h2 class="section-title">⚙️ Site Settings</h2>
+                    <form id="site-settings-form">
+                        <div class="settings-grid">
+                            <div class="form-group"><label>Site Name</label><input type="text" id="set-site-name"></div>
+                            <div class="form-group"><label>Tagline</label><input type="text" id="set-tagline"></div>
+                            <div class="form-group"><label>Contact Email</label><input type="email" id="set-contact-email"></div>
+                            <div class="form-group"><label>Contact Phone</label><input type="text" id="set-contact-phone"></div>
+                        </div>
+                        <div style="margin-top: 1.5rem;"><button type="submit" class="btn btn-primary">Save Settings</button></div>
+                    </form>
+                </div>
+                <div class="form-section">
+                    <h2 class="section-title">Data Management</h2>
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <button class="btn btn-outline" onclick="exportAllData()">Export All Data (JSON)</button>
+                        <button class="btn btn-outline" onclick="importData()">Import Data (JSON)</button>
+                        <button class="btn btn-danger" onclick="confirmResetAll()">Reset Everything</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast">Action completed!</div>
+<div class="modal" id="delete-modal"><div class="modal-content"><h3>Confirm Delete</h3><p id="delete-message"></p><div class="modal-buttons"><button class="btn btn-outline" id="cancel-delete">Cancel</button><button class="btn btn-danger" id="confirm-delete">Delete</button></div></div></div>
+
+<script src="../assets/js/utils.js"></script>
+<script src="../assets/js/storage.js"></script>
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/theme.js"></script>
+<script src="../assets/js/pages/admin.js"></script>
+</body>
+</html>
